@@ -1,17 +1,11 @@
 = Installer
 
-Windows installer can be built with NSIS or Inno Setup.
+Windows installers should be built with https://github.com/dev-centr/ibex-install-builder[DevCentr Ibex] (`ibex build . --plugin=inno` or `--plugin=nsis`), which defaults to **OpenShellOrg CLI Shims (SH-1..SH-15)** so the CLI is exposed in `%USERPROFILE%\.local\bin` (or `%ProgramData%\osh\bin` for per-machine installs) without appending the private install folder to `PATH`.
 
-== NSIS (optional)
+== Build with Ibex (recommended)
 
-. Install NSIS and ensure `makensis` is on PATH.
-. From repo root after building: `dub build --config=cli --build=release`
-. Run the NSIS script (when added) to produce `issues-browser-setup.exe`.
+. Build the CLI (and optional GUI): `dub build --config=cli --build=release`
+. Configure `installer.kdl` with `path-mode "shim"` (the default) and `shims { shim "issues-browser" target="issues-browser.exe" }`.
+. Build with `ibex build . --plugin=inno` (or `--plugin=nsis`, `--plugin=portable-zip`).
 
-== Inno Setup (optional)
-
-. Install Inno Setup.
-. Create a `.iss` script that installs the CLI executable and optionally the GUI executable to a chosen directory and adds it to PATH.
-. Compile to produce `issues-browser-setup.exe`.
-
-Output directory for installers can be `installer/output/` (gitignored).
+Output directory for installers is `dist/` (or `installer/output/`, gitignored).
