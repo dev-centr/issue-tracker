@@ -30,18 +30,28 @@ jobs:
         uses: dlang-community/setup-dlang@v2
         with:
           compiler: ldc-latest
-      - name: Build CLI
-        run: dub build --config=cli --build=release
-      - name: Rename artifact
+      - name: Build CLI and GUI
         shell: bash
         run: |
+          dub build --config=cli --build=release
           if [ "${{ runner.os }}" = "Windows" ]; then
-            mv issues-browser.exe ${{ matrix.asset }}
-          else
-            mv issues-browser ${{ matrix.asset }}
+            dub build --config=application --build=release || true
           fi
+      - name: Rename artifact & emit update feed
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            mv issues-browser.exe dist/${{ matrix.asset }}
+            [ -f issues-browser-gui.exe ] && mv issues-browser-gui.exe dist/issues-browser-gui-windows-amd64.exe || true
+          else
+            mv issues-browser dist/${{ matrix.asset }}
+          fi
+          git clone --depth 1 https://github.com/dev-centr/app-essentials.git app-essentials
+          ver="${GITHUB_REF_NAME#v}"
+          node app-essentials/scripts/emit-update-feed.mjs --app-id issues-browser --version "$ver" --repo dev-centr/issues-browser --artifacts-dir dist --out-dir dist || true
       - name: Upload to release
         uses: softprops/action-gh-release@v3
         with:
-          files: ${{ matrix.asset }}
+          files: dist/*
           draft: false

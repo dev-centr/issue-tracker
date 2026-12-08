@@ -3,6 +3,12 @@
 
 Timeline of Issues Browser functional changes. Detail pages live under `changelog-details/`.
 
+== Unreleased
+
+=== Standardized Updates & Diagnostics UI
+
+* Integrate `app-essentials` into `issues-browser` with a Settings **Updates & Diagnostics** dialog (`Version & Updates`, `Debug Information`, `Application Logs`).
+
 == 2026-11-15
 
 === README contents list

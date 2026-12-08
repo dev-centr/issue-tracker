@@ -13,6 +13,8 @@ import issuesbrowser.types;
 import issuesbrowser.paths;
 import issuesbrowser.index;
 import issuesbrowser.monitor;
+import issuesbrowser.updates_ui;
+import app_essentials;
 import d2sqlite3;
 
 mixin APP_ENTRY_POINT;
@@ -48,11 +50,21 @@ class IssuesBrowserFrame : Widget {
 		Button syncBtn = new Button("Sync selected (index)");
 		Button backupBtn = new Button("Backup selected");
 		Button refreshBtn = new Button("Refresh list");
+		Button settingsBtn = new Button("Updates & Diagnostics");
 		topBar.addChild(folderEdit);
 		topBar.addChild(addBtn);
 		topBar.addChild(syncBtn);
 		topBar.addChild(backupBtn);
 		topBar.addChild(refreshBtn);
+		topBar.addChild(settingsBtn);
+
+		AppEssentials essentials;
+		settingsBtn.click = {
+			if (essentials is null)
+				essentials = createIssuesBrowserEssentials(this.window);
+			showUpdatesDiagnosticsDialog(this.window, essentials);
+			return true;
+		};
 
 		ListView repoList = new ListView();
 		repoList.preferredWidth = 260;
