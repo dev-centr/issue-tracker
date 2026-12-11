@@ -9,7 +9,7 @@ import std.array;
 import sdlang;
 
 /// ProHelp-compatible intercept for `?` / `--help` using the same `help.sdl` schema.
-/// Full openshellorg/prohelp can replace this import when the toolchain builds it cleanly.
+/// Full FreeCLI/prohelp can replace this import when the toolchain builds it cleanly.
 bool intercept(string[] args) {
 	if (args.length < 2) return false;
 	auto trigger = args[1].toLower;

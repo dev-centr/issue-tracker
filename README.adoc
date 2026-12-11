@@ -136,7 +136,7 @@ endif::[]
 
 == License
 
-MIT (application). ProHelp dependency is PCDL 1.0 — see https://github.com/openshellorg/prohelp
+MIT (application). ProHelp dependency is PCDL 1.0 — see https://github.com/FreeCLI/prohelp
 
 ifdef::env-github[]
 ++++

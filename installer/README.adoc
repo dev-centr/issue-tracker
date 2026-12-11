@@ -1,6 +1,6 @@
 = Installer
 
-Windows installers should be built with https://github.com/dev-centr/ibex-install-builder[DevCentr Ibex] (`ibex build . --plugin=inno` or `--plugin=nsis`), which defaults to **OpenShellOrg CLI Shims (SH-1..SH-15)** so the CLI is exposed in `%USERPROFILE%\.local\bin` (or `%ProgramData%\osh\bin` for per-machine installs) without appending the private install folder to `PATH`.
+Windows installers should be built with https://github.com/dev-centr/ibex-install-builder[DevCentr Ibex] (`ibex build . --plugin=inno` or `--plugin=nsis`), which defaults to **FreeCLI CLI Shims (SH-1..SH-15)** so the CLI is exposed in `%USERPROFILE%\.local\bin` (or `%ProgramData%\osh\bin` for per-machine installs) without appending the private install folder to `PATH`.
 
 == Build with Ibex (recommended)
 

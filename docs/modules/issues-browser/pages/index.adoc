@@ -11,7 +11,7 @@ It is not a ticket tracker for filing new work. Personal draft/submit workflows 
 * Central archives: `archives/<host>/<owner>/<repo>/database.sqlite`
 * Issues + **PRs by default** + discussions
 * Sync guardrails for large/forked repos
-* CLI with https://github.com/openshellorg/prohelp[ProHelp] progressive help (`?`)
+* CLI with https://github.com/FreeCLI/prohelp[ProHelp] progressive help (`?`)
 * `issuesd` daemon + system tray for monitored repos
 * SDLang forge profiles (GitHub implemented; GitLab stub)
 

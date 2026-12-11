@@ -24,7 +24,7 @@ import d2sqlite3;
 import issuesbrowser.prohelpcompat;
 
 void main(string[] args) {
-	// ProHelp-compatible intercept (help.sdl). Swap to openshellorg/prohelp when DMD/LDC builds it here.
+	// ProHelp-compatible intercept (help.sdl). Swap to FreeCLI/prohelp when DMD/LDC builds it here.
 	if (intercept(args))
 		return;
 

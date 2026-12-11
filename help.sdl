@@ -28,6 +28,6 @@ command "issues-browser" {
 
     section "prohelp" {
         summary "Help system"
-        content "help.sdl uses the OpenShellOrg ProHelp schema. Try: issues-browser ?   or   issues-browser ? backup"
+        content "help.sdl uses the FreeCLI ProHelp schema. Try: issues-browser ?   or   issues-browser ? backup"
     }
 }

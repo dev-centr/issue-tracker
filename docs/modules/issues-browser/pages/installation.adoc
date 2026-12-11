@@ -23,7 +23,7 @@ Windows CLI/daemon link against vendored `sqlite3.lib`; `sqlite3.dll` is copied 
 
 == ProHelp-compatible help
 
-CLI ships `help.sdl` in the https://github.com/openshellorg/prohelp[ProHelp] schema and intercepts `?` / `--help` via `issuesbrowser.prohelpcompat` (sdlang-d). Wiring the full `openshellorg/prohelp` library is schema-compatible; DMD 2.x currently AVs while compiling that package on this Windows toolchain, so the compat layer is the default.
+CLI ships `help.sdl` in the https://github.com/FreeCLI/prohelp[ProHelp] schema and intercepts `?` / `--help` via `issuesbrowser.prohelpcompat` (sdlang-d). Wiring the full `FreeCLI/prohelp` library is schema-compatible; DMD 2.x currently AVs while compiling that package on this Windows toolchain, so the compat layer is the default.
 
 == Notes
 
