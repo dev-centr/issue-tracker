@@ -3,6 +3,12 @@
 
 Timeline of Issues Browser functional changes. Detail pages live under `changelog-details/`.
 
+== 2026-12-12
+
+=== Help examples follow FreeCLI
+
+* The help examples teach `issues-browser help` and `issues-browser help/interact`. Bare `?` and `?:i` are no longer FreeCLI help triggers, and prohelp 0.4 rejects them.
+
 == Unreleased
 
 === Standardized Updates & Diagnostics UI

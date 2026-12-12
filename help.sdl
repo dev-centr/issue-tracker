@@ -13,7 +13,7 @@ command "issues-browser" {
         example "Index sync (default)" "issues-browser --sync ./myrepo"
         example "Full backup sync" "issues-browser --sync ./myrepo --backup --yes"
         example "Enable backup for monitored repo" "issues-browser --set-backup owner/name"
-        example "Progressive help" "issues-browser ?"
+        example "Progressive help" "issues-browser help"
     }
 
     section "backup" {
@@ -28,6 +28,6 @@ command "issues-browser" {
 
     section "prohelp" {
         summary "Help system"
-        content "help.sdl uses the FreeCLI ProHelp schema. Try: issues-browser ?   or   issues-browser ? backup"
+        content "help.sdl uses the FreeCLI ProHelp schema. Try: issues-browser help   or   issues-browser help backup"
     }
 }
