@@ -1,4 +1,8 @@
-= 2026-08-08 — Index cache and backup
+= 2026-08-08
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Index cache and backup
 
 == Summary
 

@@ -126,7 +126,7 @@ endif::[]
 
 == Changelog
 
-link:CHANGELOG.adoc[Changelog]
+See the published changelog at https://docs.devcentr.org/tools/issues-browser/changelog/ (source: link:docs/modules/issues-browser/pages/changelog.adoc[changelog.adoc]).
 
 ifdef::env-github[]
 ++++

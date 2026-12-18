@@ -1,4 +1,8 @@
-= 2026-08-08 — Qt tray and forge profiles
+= 2026-08-08
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Qt tray and forge profiles
 
 == Summary
 

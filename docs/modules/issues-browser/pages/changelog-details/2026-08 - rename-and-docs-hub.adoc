@@ -1,4 +1,8 @@
-= 2026-08 — Rename and docs hub
+= 2026-08
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Rename and docs hub
 
 == Summary
 
