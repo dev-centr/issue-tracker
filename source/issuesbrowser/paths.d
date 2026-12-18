@@ -11,7 +11,7 @@ enum string archivesDirName = "archives";
 enum string contentsDirName = "contents";
 enum string indexDirName = "index";
 enum string indexDbFileName = "index.sqlite";
-enum string monitorFileName = "monitor.sdl";
+enum string monitorFileName = "monitor.kdl";
 enum string pendingOpenFileName = "pending-open.json";
 enum ushort defaultIpcPort = 17365;
 

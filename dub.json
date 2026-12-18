@@ -13,14 +13,14 @@
 		},
 		"d2sqlite3": "~>1.0.0",
 		"stdx-allocator": "~>3.0.2",
-		"sdlang-d": "~>0.10.6",
+		"kdl": "~>0.2.0",
 		"repo-get": "~>0.3.0"
 	},
 	"subConfigurations": {
 		"d2sqlite3": "all-included"
 	},
 	"copyFiles": [
-		"help.sdl"
+		"help.kdl"
 	],
 	"stringImportPaths": [
 		"."

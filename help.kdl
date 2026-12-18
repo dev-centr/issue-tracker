@@ -1,0 +1,36 @@
+command "issues-browser" {
+    title "Issues Browser"
+    summary "Forge metadata index (default) + opt-in per-repo backup — CLI, GUI, daemon, tray"
+    description "Lightweight index cache by default; full issue/PR/discussion backup when enabled per repo. Browse offline; monitor via issuesd. Integrates with RepoDrive (POST /open-repo)."
+    homepage "https://github.com/dev-centr/issues-browser"
+    docs "https://docs.devcentr.org/issues-browser/"
+    issues "https://github.com/dev-centr/issues-browser/issues"
+    topic "usage" {
+        summary "Common commands"
+        content """
+            issues-browser --sync <repo-path>
+            issues-browser --sync <repo> --backup --yes
+            issues-browser --set-backup owner/name
+            issues-browser --set-index-only owner/name
+            issues-browser --monitor-add|--monitor-list
+            issues-browser --open-repo owner/name
+            issuesd --root <path>
+            """
+        example "Index sync (default)" "issues-browser --sync ./myrepo"
+        example "Full backup sync" "issues-browser --sync ./myrepo --backup --yes"
+        example "Enable backup for monitored repo" "issues-browser --set-backup owner/name"
+        example "Progressive help" "issues-browser help"
+    }
+    topic "backup" {
+        summary "Index vs backup"
+        content "Index: <archive-root>/index/index.sqlite (stubs). Backup: archives/<host>/<owner>/<repo>/database.sqlite (bodies+comments). monitor.kdl backup #true|#false. Existing archives migrate to backup=#true."
+    }
+    topic "daemon" {
+        summary "Continuous monitoring"
+        content "issuesd polls monitor.kdl; index for all enabled repos; full backup only when backup=#true. IPC 127.0.0.1:17365 (/health /status /monitor /sync-now /open-repo /monitor/set-backup)."
+    }
+    topic "prohelp" {
+        summary "Help system"
+        content "help.kdl uses the FreeCLI ProHelp schema. Try: issues-browser help   or   issues-browser help backup"
+    }
+}

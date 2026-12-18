@@ -6,9 +6,9 @@ import std.file;
 import std.path;
 import std.algorithm;
 import std.array;
-import sdlang;
+import kdl;
 
-/// ProHelp-compatible intercept for `?` / `--help` using the same `help.sdl` schema.
+/// ProHelp-compatible intercept for `?` / `--help` using the `help.kdl` schema.
 /// Full FreeCLI/prohelp can replace this import when the toolchain builds it cleanly.
 bool intercept(string[] args) {
 	if (args.length < 2) return false;
@@ -24,9 +24,9 @@ bool intercept(string[] args) {
 
 	if (args.length >= 3) pathSpec = args[2 .. $].join(" ");
 
-	auto schema = loadHelpSdl();
+	auto schema = loadHelpKdl();
 	if (schema.length == 0) {
-		writeln("issues-browser help (help.sdl not found)");
+		writeln("issues-browser help (help.kdl not found)");
 		writeln("  --sync --list --monitor-add --monitor-list --find-dbs --yes");
 		return true;
 	}
@@ -34,12 +34,12 @@ bool intercept(string[] args) {
 	return true;
 }
 
-private string loadHelpSdl() {
+private string loadHelpKdl() {
 	string[] candidates = [
-		buildPath(getcwd(), "help.sdl"),
-		absolutePath("help.sdl"),
+		buildPath(getcwd(), "help.kdl"),
+		absolutePath("help.kdl"),
 	];
-	try { candidates ~= buildPath(dirName(thisExePath()), "help.sdl"); } catch (Exception) {}
+	try { candidates ~= buildPath(dirName(thisExePath()), "help.kdl"); } catch (Exception) {}
 	foreach (c; candidates) {
 		if (exists(c)) return readText(c);
 	}
@@ -48,14 +48,14 @@ private string loadHelpSdl() {
 
 private void renderHelp(string content, string pathSpec) {
 	try {
-		Tag root = parseSource(content);
-		foreach (tag; root.tags) {
-			if (tag.name != "command") continue;
+		KdlDocument root = parseKdl(content);
+		foreach (node; root.nodes) {
+			if (node.name != "command") continue;
 			string title, summary, description;
-			foreach (c; tag.tags) {
-				if (c.name == "title" && c.values.length) title = c.values[0].get!string;
-				else if (c.name == "summary" && c.values.length) summary = c.values[0].get!string;
-				else if (c.name == "description" && c.values.length) description = c.values[0].get!string;
+			foreach (c; node.children) {
+				if (c.name == "title" && c.arguments.length) title = c.arguments[0].toString();
+				else if (c.name == "summary" && c.arguments.length) summary = c.arguments[0].toString();
+				else if (c.name == "description" && c.arguments.length) description = c.arguments[0].toString();
 			}
 			writeln(title.length ? title : "issues-browser");
 			if (summary.length) writeln(summary);
@@ -64,26 +64,26 @@ private void renderHelp(string content, string pathSpec) {
 				writeln(description);
 				writeln();
 			}
-			foreach (sec; tag.tags) {
-				if (sec.name != "section") continue;
-				string secName = sec.values.length ? sec.values[0].get!string : "";
+			foreach (sec; node.children) {
+				if (sec.name != "topic" && sec.name != "section") continue;
+				string secName = sec.arguments.length ? sec.arguments[0].toString() : "";
 				if (pathSpec.length && secName != pathSpec && !pathSpec.canFind(secName))
 					continue;
 				string secSummary, secContent;
-				foreach (f; sec.tags) {
-					if (f.name == "summary" && f.values.length) secSummary = f.values[0].get!string;
-					else if (f.name == "content" && f.values.length) secContent = f.values[0].get!string;
+				foreach (f; sec.children) {
+					if (f.name == "summary" && f.arguments.length) secSummary = f.arguments[0].toString();
+					else if (f.name == "content" && f.arguments.length) secContent = f.arguments[0].toString();
 				}
 				writeln("== ", secName, (secSummary.length ? " — " ~ secSummary : ""));
 				if (secContent.length) writeln(secContent);
-				foreach (ex; sec.tags) {
-					if (ex.name == "example" && ex.values.length >= 2)
-						writeln("  # ", ex.values[0].get!string, "\n  ", ex.values[1].get!string);
+				foreach (ex; sec.children) {
+					if (ex.name == "example" && ex.arguments.length >= 2)
+						writeln("  # ", ex.arguments[0].toString(), "\n  ", ex.arguments[1].toString());
 				}
 				writeln();
 			}
 		}
 	} catch (Exception e) {
-		writeln("Failed to parse help.sdl: ", e.msg);
+		writeln("Failed to parse help.kdl: ", e.msg);
 	}
 }

@@ -7,7 +7,7 @@ import std.algorithm;
 import std.array;
 import std.conv;
 import std.stdio;
-import sdlang;
+import kdl;
 import issuesbrowser.types;
 import issuesbrowser.paths;
 
@@ -16,24 +16,24 @@ MonitoredRepo[] loadMonitorList(string root = null) {
 	auto path = monitorPath(root);
 	if (!exists(path)) return list;
 	try {
-		Tag doc = parseSource(readText(path));
-		foreach (tag; doc.tags) {
-			if (tag.name != "repo") continue;
+		KdlDocument doc = parseKdl(readText(path));
+		foreach (node; doc.nodes) {
+			if (node.name != "repo" || node.arguments.length == 0) continue;
 			MonitoredRepo m;
-			m.remote = tag.values[0].get!string;
-			foreach (child; tag.tags) {
-				if (child.values.length == 0) continue;
+			m.remote = node.arguments[0].asString;
+			foreach (child; node.children) {
+				if (child.arguments.length == 0) continue;
 				switch (child.name) {
-				case "host": m.host = child.values[0].get!string; break;
-				case "owner": m.owner = child.values[0].get!string; break;
-				case "name": m.name = child.values[0].get!string; break;
-				case "poll_interval_s": m.pollIntervalSec = cast(int) child.values[0].get!long; break;
-				case "last_sync": m.lastSync = child.values[0].get!string; break;
-				case "last_error": m.lastError = child.values[0].get!string; break;
-				case "enabled": m.enabled = child.values[0].get!bool; break;
-				case "backup": m.backup = child.values[0].get!bool; break;
+				case "host": m.host = child.arguments[0].asString; break;
+				case "owner": m.owner = child.arguments[0].asString; break;
+				case "name": m.name = child.arguments[0].asString; break;
+				case "poll_interval_s": m.pollIntervalSec = cast(int) child.arguments[0].asInt; break;
+				case "last_sync": m.lastSync = child.arguments[0].asString; break;
+				case "last_error": m.lastError = child.arguments[0].asString; break;
+				case "enabled": m.enabled = child.arguments[0].asBool; break;
+				case "backup": m.backup = child.arguments[0].asBool; break;
 				case "mode":
-					auto mode = child.values[0].get!string;
+					auto mode = child.arguments[0].asString;
 					m.backup = (mode == "backup");
 					break;
 				default: break;
@@ -43,7 +43,7 @@ MonitoredRepo[] loadMonitorList(string root = null) {
 			list ~= m;
 		}
 	} catch (Exception e) {
-		stderr.writeln("Failed to parse monitor.sdl: ", e.msg);
+		stderr.writeln("Failed to parse monitor.kdl: ", e.msg);
 	}
 	return list;
 }
@@ -59,8 +59,8 @@ void saveMonitorList(MonitoredRepo[] list, string root = null) {
 		s ~= "    owner \"" ~ escapeSdl(m.owner) ~ "\"\n";
 		s ~= "    name \"" ~ escapeSdl(m.name) ~ "\"\n";
 		s ~= "    poll_interval_s " ~ to!string(m.pollIntervalSec) ~ "\n";
-		s ~= "    enabled " ~ (m.enabled ? "true" : "false") ~ "\n";
-		s ~= "    backup " ~ (m.backup ? "true" : "false") ~ "\n";
+		s ~= "    enabled " ~ (m.enabled ? "#true" : "#false") ~ "\n";
+		s ~= "    backup " ~ (m.backup ? "#true" : "#false") ~ "\n";
 		if (m.lastSync.length)
 			s ~= "    last_sync \"" ~ escapeSdl(m.lastSync) ~ "\"\n";
 		if (m.lastError.length)

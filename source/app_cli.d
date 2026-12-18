@@ -24,7 +24,7 @@ import d2sqlite3;
 import issuesbrowser.prohelpcompat;
 
 void main(string[] args) {
-	// ProHelp-compatible intercept (help.sdl). Swap to FreeCLI/prohelp when DMD/LDC builds it here.
+	// ProHelp-compatible intercept (help.kdl). Swap to FreeCLI/prohelp when DMD/LDC builds it here.
 	if (intercept(args))
 		return;
 
@@ -77,7 +77,7 @@ void main(string[] args) {
 
 	if (migrateBackupFlags) {
 		migrateArchivesAsBackup(root);
-		writeln("Migrated existing archives to backup=true in monitor.sdl");
+		writeln("Migrated existing archives to backup=#true in monitor.kdl");
 		return;
 	}
 
